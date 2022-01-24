@@ -38,22 +38,105 @@ Sebelum Memulai Silahkan Baca Dulu [How To Generate Project](https://github.com/
 5. ViewModel Selesai
 
 Pembuatan Tampilan Sederhana Menggunakan NutriRecyclerView
-1.	Buka Layout XML, contoh disini adalah activity_main_vitamin.xml pada folder res
-2.	Kemuadian ubah code xml awal menjadi seperti gambar ini.
+1. Buka Layout XML, contoh disini adalah activity_main_vitamin.xml pada folder res
+2. Kemuadian ubah code xml awal menjadi seperti gambar ini.
 ![](https://raw.githubusercontent.com/amirisback/nutrition-framework/master/docs/pengganti-sidang/image-user-manual-code-protocol/img-pembuatan-tampilan-class/img-pembuatan-tampilan-class-01.png?raw=true)
-3.	Pembuatan Xml Layout dengan NutriRecyclerView Selesai
-4.	Kembali ke Activity dan membuat adapter untuk NutriRecyclerView dengan membuat variable dengan nilai kembalian INutriViewAdapter<TipeData> disini kita menggunakan VitaminContent, sehingga menjadi INutriViewAdapter<VitaminContent>, untuk contoh lengkapnya seperti gambar dibawah ini.
+3. Pembuatan Xml Layout dengan NutriRecyclerView Selesai
+4. Kembali ke Activity dan membuat adapter untuk NutriRecyclerView dengan membuat variable dengan nilai kembalian INutriViewAdapter<TipeData> disini kita menggunakan VitaminContent, sehingga menjadi INutriViewAdapter<VitaminContent>, untuk contoh lengkapnya seperti gambar dibawah ini.
 ![](https://raw.githubusercontent.com/amirisback/nutrition-framework/master/docs/pengganti-sidang/image-user-manual-code-protocol/img-pembuatan-tampilan-class/img-pembuatan-tampilan-class-01.png?raw=true)
-5.	Setelah selesai membuat adapter selanjutnya kita membuat fungsi setup untuk NutriRecyclerView dengan cara seperti gambar dibawah ini.
+5. Setelah selesai membuat adapter selanjutnya kita membuat fungsi setup untuk NutriRecyclerView dengan cara seperti gambar dibawah ini.
 ![](https://raw.githubusercontent.com/amirisback/nutrition-framework/master/docs/pengganti-sidang/image-user-manual-code-protocol/img-pembuatan-tampilan-class/img-pembuatan-tampilan-class-02.png?raw=true)
-6.	Kita inisiasi ViewModel yang sudah kita buat sebelumnya dengan cara seperti ini. 
+6. Kita inisiasi ViewModel yang sudah kita buat sebelumnya dengan cara seperti ini. 
 ![](https://raw.githubusercontent.com/amirisback/nutrition-framework/master/docs/pengganti-sidang/image-user-manual-code-protocol/img-pembuatan-tampilan-class/img-pembuatan-tampilan-class-03.png?raw=true)
 
 ```kotlin
 private val mainVitaminViewModel: MainVitaminViewModel by viewModel()
 ```
 
-7.	Kita panggil viewModelnya dengan cara memanggil mainVitaminViewModel tadi didalam setupViewModel(). Seperti contoh di gambar ini.
+7. Kita panggil viewModelnya dengan cara memanggil mainVitaminViewModel tadi didalam setupViewModel(). Seperti contoh di gambar ini.
 ![](https://raw.githubusercontent.com/amirisback/nutrition-framework/master/docs/pengganti-sidang/image-user-manual-code-protocol/img-pembuatan-tampilan-class/img-pembuatan-tampilan-class-04.png?raw=true)
-8.	Aplikasi Selesai di implementasikan
+8. Aplikasi Selesai di implementasikan
 
+### Source Code Class Contoh Lengkap
+
+- MainVitaminActivity.kt
+
+```kotlin
+package com.frogobox.nutritionapp.mvvm.vitamina
+
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import com.frogobox.nutritionapp.R
+import com.frogobox.nutritionapp.core.BaseActivity
+import com.frogobox.nutritionapp.databinding.ActivityMainVitaminBinding
+import com.frogobox.nutritioncore.model.vitamin.VitaminContent
+import com.frogobox.nutritionframework.recycler.core.INutriViewAdapter
+import com.frogobox.nutritionframework.recycler.core.NutriRecyclerNotifyListener
+import org.koin.androidx.viewmodel.ext.android.viewModel
+
+class MainVitaminActivity : BaseActivity<ActivityMainVitaminBinding>() {
+
+    private val mainVitaminViewModel: MainVitaminViewModel by viewModel()
+
+    private val vitaminAdapter = object : INutriViewAdapter<VitaminContent> {
+        override fun onItemClicked(
+            view: View,
+            data: VitaminContent,
+            position: Int,
+            notifyListener: NutriRecyclerNotifyListener<VitaminContent>
+        ) {}
+
+        override fun onItemLongClicked(
+            view: View,
+            data: VitaminContent,
+            position: Int,
+            notifyListener: NutriRecyclerNotifyListener<VitaminContent>
+        ) {}
+
+        override fun setupInitComponent(
+            view: View,
+            data: VitaminContent,
+            position: Int,
+            notifyListener: NutriRecyclerNotifyListener<VitaminContent>
+        ) {
+            view.findViewById<TextView>(R.id.nutri_rv_list_type_2_tv_title).text = data.information
+            view.findViewById<TextView>(R.id.nutri_rv_list_type_2_tv_subtitle).text = data.description
+        }
+    }
+
+    override fun setupViewBinding(): ActivityMainVitaminBinding {
+        return ActivityMainVitaminBinding.inflate(layoutInflater)
+    }
+
+    override fun setupViewModel() {
+        mainVitaminViewModel.apply {
+            getVitaminA()
+
+            dataVitaminA.observe(this@MainVitaminActivity, {
+                setupRV(it)
+            })
+
+            eventShowProgress.observe(this@MainVitaminActivity, {
+                setupEventProgressView(binding.progressView, it)
+            })
+            
+        }
+    }
+
+    override fun setupUI(savedInstanceState: Bundle?) {
+    }
+
+    private fun setupRV(data: List<VitaminContent>) {
+        binding.rvVitaminA
+            .injector<VitaminContent>()
+            .addData(data)
+            .addCustomView(R.layout.nutri_rv_list_type_2)
+            .addEmptyView(null)
+            .addCallback(vitaminAdapter)
+            .createLayoutLinearVertical(false)
+            .build()
+    }
+
+}
+```
