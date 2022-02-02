@@ -13,7 +13,11 @@ Pada Main Project menggunakan Struktur MVVM dimana sesuai dengan anjuran dari Go
 ![](https://raw.githubusercontent.com/amirisback/nutrition-framework/master/docs/image/android-architecture.png?raw=true)
 
 ## Setup Project
-Untuk Detail Setup Project Bisa di [Klik Disini]()
+Untuk Detail Setup Project :
+- How To Generate New Project [Klik Disini](https://github.com/amirisback/nutrition-framework/wiki/How-To-Generate-New-Project)
+- How To Start Project [Klik Disini](https://github.com/amirisback/nutrition-framework/wiki/How-To-Start)
+- Implementasi Library Android [Klik Disini](https://github.com/amirisback/nutrition-framework/wiki/Implementasi-Code-Framework-Android-Library)
+- Implementasi Library Desktop [Klik Disini](https://github.com/amirisback/nutrition-framework/wiki/Implementasi-Code-Framework-Desktop-Library)
 
 ## Penjelasan Detail Project
 
