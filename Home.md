@@ -6,7 +6,7 @@
 - Generator Aplikasi MicroNutrient
 - Pengembang Framework untuk Membuat Aplikasi Seputar Permasalahan Gizi berbasis Platform Android
 - General Framework for Application Development Around Nutrition Using the Android Platform, Skripsi S1 Muhammad Faisal Amir from Telkom University
-- Privacy Policy [Click Here](https://github.com/amirisback/nutrition-framework/blob/master/docs/privacy-policy/privacy_policy.pdf)
+- Privacy Policy [Click Here](https://github.com/amirisback/nutrition-framework/blob/master/PRIVACY-POLICY.md)
 
 ## Documentation
 ### Research Data
